@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{const el=document.getElementById("featured-movies"); if(el) el.innerHTML=window.CINEMA_MOVIES.slice(0,3).map(movieCard).join("");});

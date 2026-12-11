@@ -1,0 +1,7 @@
+document.addEventListener("DOMContentLoaded", async () => {
+  const load = async (id, path) => { const el=document.getElementById(id); if(!el)return; try { const r=await fetch(path); el.innerHTML=await r.text(); } catch(e) { el.innerHTML = id==="site-header" ? `<nav class="cinema-nav"><div class="container py-3"><a class="navbar-brand" href="index.html">CINEMAX</a></div></nav>` : ""; } };
+  await Promise.all([load("site-header","components/header.html"),load("site-footer","components/footer.html")]);
+});
+window.movieCard = (m) => `<div class="col-sm-6 col-lg-4"><article class="movie-card"><a class="poster ${m.color}" href="movie.html?id=${m.id}" aria-label="Подробнее: ${m.title}"><span class="poster-top">${m.tag || "CINEMAX"}</span><span class="poster-symbol">${m.symbol}</span><span class="poster-title">${m.title}</span><span class="poster-bottom">${m.genre} · ${m.duration} мин</span></a><div class="movie-card-info"><div><h3><a href="movie.html?id=${m.id}">${m.title}</a></h3><p>${m.genre} <span>·</span> ${m.age}</p></div><span class="rating">★ ${m.rating}</span></div><div class="movie-card-actions"><span>от ${m.price} ₽</span><a href="booking.html?movie=${m.id}" class="text-link">Билеты →</a></div></article></div>`;
+window.getMovie = id => (window.CINEMA_MOVIES||[]).find(m=>m.id===id);
+window.money = n => new Intl.NumberFormat("ru-RU").format(n)+" ₽";
